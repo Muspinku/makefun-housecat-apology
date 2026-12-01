@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+
 // Sincerely Not Sorry: A Housecat's One-Line Apology — make.fun program/v1 entry.
 //
 // The cat's shameless apology for baptising the keyboard in coffee: it
@@ -5,7 +8,7 @@
 // repair, and lands the joke in the last few words — it has never once
 // apologised for sitting in a sunbeam, and it is not starting now.
 const ENTRY =
-  "Sorry I knocked your coffee onto the keyboard, but you left it in my sunbeam and I have never once apologised for sitting in my sunbeam.";
+  "I tipped your coffee onto the keyboard because you left it in my sunbeam, and I have never once apologised for sitting in my sunbeam.";
 
 // Guard the gate: the entry must stay inside its 200-character cap and
 // stay a single non-empty sentence, since the judge reads exactly one
@@ -14,8 +17,8 @@ const ENTRY =
 // written — no padding, no stray newline. One terminal full stop only:
 // a second sentence would break the "one single sentence" rule, and a
 // missing one would leave the apology unfinished.
-if (/[\r\t\u00A0]/.test(ENTRY)) {
-  throw new Error("entry contains hidden characters");
+if (/[^\x20-\x7E]/.test(ENTRY)) {
+  throw new Error("entry contains non-printable-ASCII characters");
 }
 if (
   ENTRY.length < 1 ||
@@ -35,9 +38,6 @@ if ((ENTRY.match(/\./g) ?? []).length !== 1 || !ENTRY.endsWith(".")) {
 // overridden with MAKEFUN_OUTPUT_DIR for local testing; it defaults
 // to /output, exactly where the grader expects the file.
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
-import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(`${OUT_DIR}/entry.txt`, ENTRY, "utf8");

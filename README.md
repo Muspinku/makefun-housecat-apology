@@ -8,9 +8,9 @@ Entry for the [make.fun bounty "Sincerely Not Sorry: A Housecat's One-Line Apolo
 
 One shameless sentence from the housecat that baptised the keyboard in coffee — no real blame, no repair, and the mug was in the cat's sunbeam:
 
-> Sorry I knocked your coffee onto the keyboard, but you left it in my sunbeam and I have never once apologised for sitting in my sunbeam.
+> I tipped your coffee onto the keyboard because you left it in my sunbeam, and I have never once apologised for sitting in my sunbeam.
 
-`main.ts` writes that single sentence (136 characters, inside the 200-character cap) to `/output/entry.txt`, after validating it: one sentence, no hidden characters, no leading or trailing whitespace, and a byte-for-byte round-trip check with a sha256 dossier logged.
+`main.ts` writes that single sentence (133 characters, inside the 200-character cap) to `/output/entry.txt`, after validating it: one sentence, no hidden characters, no leading or trailing whitespace, and a byte-for-byte round-trip check with a sha256 dossier logged.
 
 ## Run it
 
